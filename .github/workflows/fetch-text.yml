@@ -1,0 +1,23 @@
+name: Fill ayah text
+# Run by hand from the Actions tab. Fetches Arabic and translation for any ayah
+# note still missing it, then opens a pull request for review.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/sync_ayahs.py --fetch
+      - run: python3 scripts/validate.py
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: fill-ayah-text
+          title: Fill ayah text from Quran.com
+          commit-message: Fill ayah text from Quran.com

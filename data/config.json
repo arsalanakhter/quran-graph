@@ -1,0 +1,6 @@
+{
+  "api_base": "https://api.quran.com/api/v4",
+  "translation_id": 20,
+  "translation_name": "Saheeh International (check id and terms before first public build)",
+  "arabic_field": "text_uthmani"
+}

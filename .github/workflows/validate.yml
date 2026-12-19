@@ -1,0 +1,19 @@
+name: Validate vault
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/sync_ayahs.py
+      - name: Fail if new ayah notes were needed but not committed
+        run: git diff --exit-code --stat -- ayahs || (echo "Run scripts/sync_ayahs.py and commit the new ayah notes" && exit 1)
+      - run: python3 scripts/validate.py
