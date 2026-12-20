@@ -111,6 +111,7 @@ def page(title, body, depth):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)} · Quran Knowledge Graph</title>
+<meta name="description" content="An open graph linking ayahs of the Quran by topic.">
 <link rel="stylesheet" href="{up}style.css">
 </head><body>
 <header class="top"><a class="brand" href="{up}index.html">Quran Knowledge Graph</a><nav>{nav}</nav></header>
