@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/validate.py
+      - name: Fetch Arabic and translation from Quran.com
+        run: python3 scripts/sync_ayahs.py --fetch
       - run: python3 scripts/build_graph.py
       - run: python3 scripts/build_site.py
       - uses: actions/upload-pages-artifact@v3
